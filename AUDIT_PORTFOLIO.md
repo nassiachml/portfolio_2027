@@ -23,7 +23,7 @@ Audit réalisé le 1er janvier 2027 sur la version d'origine (conservée dans le
 | Sujet | Constat | Traitement |
 |---|---|---|
 | Situation | « 3e année de BUT », « stage de 14 semaines en avril 2026 » | Remplacé : cycle ingénieur ISI, stage à partir de septembre 2027 |
-| Téléphone | Le lien composait `+3366611306`, il manquait des chiffres | Corrigé : `+33766611306` |
+| Téléphone | Le lien composait un numéro incomplet | Retiré du site : le numéro figure seulement dans le CV |
 | Formation | L'entrée UTT manquait | Ajoutée, dates issues du CV |
 | Expériences | Aucune donnée dans le code | Reconstruites depuis le CV (PDF présent à la racine) |
 | Catégorie « audiovisuel » | Filtre ne contenant aucun projet | Fusionnée avec « WebTV » |

@@ -16,8 +16,7 @@ export const site = {
 };
 
 export const contact = {
-  email: "nassia.chemlal@gmail.com",
-  phone: { label: "07 66 61 13 06", href: "tel:+33766611306" },
+  email: "nasss.chml@gmail.com",
   location: "Troyes et alentours, Genève",
   linkedin: "https://www.linkedin.com/in/nassia-chemlal",
 };

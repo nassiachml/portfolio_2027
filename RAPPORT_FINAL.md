@@ -29,17 +29,18 @@ Les mesures « ordinateur » et « page projet » précèdent les derniers ajust
 
 ## Déploiement
 
-**Non effectué.** Aucun dépôt GitHub n'est associé au projet et GitHub CLI n'est pas installé. Le workflow est prêt mais n'a jamais tourné sur GitHub. Les étapes sont dans le README.
+Site en ligne : https://nassiachml.github.io/portfolio_2027/
+
+Chaque envoi sur la branche `main` republie le site avec GitHub Actions.
 
 ## À vérifier
 
 1. **Sites AS Chartreux et Centre Culturel.** Les données indiquent WordPress, mais les sites en ligne n'en montrent plus aucune trace (AS Chartreux charge une application JavaScript). S'ils ont été refaits par quelqu'un d'autre, remplacez les captures par celles de votre version.
-2. **Makto Design.** Le domaine maktodesign.com n'existe plus. Le lien est remplacé par une mention. Il figure encore dans le CV.
+2. **Makto Design.** Le domaine maktodesign.com n'existe plus. Le projet est conservé, sans lien. L'adresse figure encore dans le CV.
 3. **Site personnel.** nassia-chemlal.fr, cité dans le CV, renvoie une erreur 502. diginasss.fr est en maintenance. Aucun des deux n'est affiché.
 4. **CV.** Il annonce « Développeuse fullstack junior » et un stage en développement web, sans la date de septembre 2027. Il nomme aussi la formation « Ingénierie des systèmes d'information », alors que le site écrit « Informatique et Systèmes d'Information ».
 5. **WebTV.** Le CV indique « 2023 - Auj. ». À confirmer, puisque le BUT est terminé.
-6. **Photo de tournage.** Extraite du CV, elle porte les logos IUT de Troyes MMI et Studio Magik. Vérifiez que vous pouvez la publier.
-7. **LinkedIn.** Le site bloque les vérifications automatiques : testez le lien à la main.
+6. **LinkedIn.** Le site bloque les vérifications automatiques : testez le lien à la main.
 
 ## Contenus à compléter
 

@@ -110,7 +110,7 @@ export default function ProjectPage({ params }: Props) {
         </div>
       )}
 
-      {(project.link || project.github || project.linkNote) && (
+      {(project.link || project.github) && (
         <div className="mt-14 flex flex-wrap items-center gap-3">
           {project.link && (
             <a href={project.link} target="_blank" rel="noopener noreferrer" className="button button-primary [--shift-x:2px] [--shift-y:-2px]">
@@ -124,7 +124,6 @@ export default function ProjectPage({ params }: Props) {
               <Github size={18} aria-hidden />
             </a>
           )}
-          {project.linkNote && <p className="text-mist">{project.linkNote}</p>}
         </div>
       )}
 

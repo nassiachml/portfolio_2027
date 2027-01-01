@@ -18,10 +18,6 @@ export default function ContactSection() {
             </a>
             <dl className="mt-12 grid gap-7 sm:grid-cols-2">
               <div>
-                <dt className="text-mist">Téléphone</dt>
-                <dd className="mt-1"><a className="link" href={contact.phone.href}>{contact.phone.label}</a></dd>
-              </div>
-              <div>
                 <dt className="text-mist">LinkedIn</dt>
                 <dd className="mt-1">
                   <a className="link" href={contact.linkedin} target="_blank" rel="noopener noreferrer">nassia-chemlal</a>

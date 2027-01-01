@@ -30,8 +30,6 @@ export interface Project {
   result?: string;
   link?: string;
   github?: string;
-  /** Information affichée à la place du lien, par exemple un site fermé. */
-  linkNote?: string;
   /** Textes alternatifs, par nom de fichier sans extension. */
   imageAlts?: Record<string, string>;
   imageNote?: string;
@@ -104,7 +102,6 @@ export const projects: Project[] = [
       "Mise en avant du portfolio.",
       "Page RGPD et optimisation SEO.",
     ],
-    linkNote: "Ce site n'est plus en ligne.",
   },
   {
     slug: "boxnfit",
