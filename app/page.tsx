@@ -1,39 +1,35 @@
-"use client";
+import About from "@/components/sections/About";
+import ContactSection from "@/components/sections/ContactSection";
+import CvSection from "@/components/sections/CvSection";
+import EducationSection from "@/components/sections/EducationSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import Hero from "@/components/sections/Hero";
+import ProjectsSection from "@/components/sections/ProjectsSection";
+import SkillsSection from "@/components/sections/SkillsSection";
+import { contact, site } from "@/data/site";
 
-import { useEffect, useState } from "react";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Education from "@/components/Education";
-import Skills from "@/components/Skills";
-import Portfolio from "@/components/Portfolio";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: `${site.url}/`,
+  email: `mailto:${contact.email}`,
+  sameAs: [contact.linkedin],
+  affiliation: { "@type": "CollegeOrUniversity", name: "Université de Technologie de Troyes" },
+};
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
-
   return (
-    <main className="min-h-screen">
-      <Navigation />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Hero />
       <About />
-      <Experience />
-      <Education />
-      <Skills />
-      <Portfolio />
-      <Contact />
-      <Footer />
-    </main>
+      <EducationSection />
+      <ExperienceSection />
+      <SkillsSection />
+      <ProjectsSection />
+      <CvSection />
+      <ContactSection />
+    </>
   );
 }
-
