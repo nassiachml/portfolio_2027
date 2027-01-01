@@ -37,41 +37,11 @@ async function findSingle(name) {
   return match ? path.join(source, match) : null;
 }
 
-/** Sphère statique : affichée pendant le chargement, ou à la place de la 3D. */
-function sphereSvg() {
-  const count = 520;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const points = Array.from({ length: count }, (_, i) => {
-    const y = 1 - (i / (count - 1)) * 2;
-    const r = Math.sqrt(1 - y * y);
-    const a = golden * i;
-    return { x: Math.cos(a) * r, y: y * 0.96 - Math.sin(a) * r * 0.28, z: Math.sin(a) * r };
-  });
-  const at = (v) => (250 + v * 200).toFixed(1);
-  const lines = [];
-  for (let i = 0; i < count; i += 3) {
-    for (let j = i + 1; j < Math.min(count, i + 60); j++) {
-      const [p, q] = [points[i], points[j]];
-      if (Math.hypot(p.x - q.x, p.y - q.y, p.z - q.z) < 0.2) lines.push(`M${at(p.x)} ${at(p.y)}L${at(q.x)} ${at(q.y)}`);
-    }
-  }
-  const dots = points.map((p) => {
-    const depth = (p.z + 1) / 2;
-    return `<circle cx="${at(p.x)}" cy="${at(p.y)}" r="${(0.6 + depth * 1.3).toFixed(1)}" fill="${depth > 0.55 ? "#67E8F9" : "#22D3EE"}" opacity="${(0.15 + depth * 0.7).toFixed(2)}"/>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500"><path d="${lines.join("")}" stroke="#22D3EE" stroke-width=".5" opacity=".28" fill="none"/>${dots.join("")}</svg>`;
-}
-
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-await writeFile(path.join(output, "sphere.svg"), sphereSvg());
 
 const portraitFile = await findSingle("portrait");
-let portrait = null;
-if (portraitFile) {
-  const { isOpaque } = await sharp(portraitFile).stats();
-  portrait = { ...(await convert(portraitFile, "portrait", [480, 800, 1100], 82)), cutout: !isOpaque };
-}
+const portrait = portraitFile ? await convert(portraitFile, "portrait", [240, 480, 720], 84) : null;
 
 const aboutFile = await findSingle("a-propos");
 const about = aboutFile ? await convert(aboutFile, "a-propos", [640, 1200]) : null;
@@ -101,6 +71,6 @@ await writeFile(
   JSON.stringify({ portrait, about, projects, cv }, null, 2),
 );
 console.log(
-  `Médias prêts : portrait ${portrait ? (portrait.cutout ? "détouré" : "cadré") : "absent"}, ` +
+  `Médias prêts : portrait ${portrait ? "présent" : "absent"}, ` +
     `${Object.values(projects).flat().length} captures, CV ${cv.available ? "présent" : "absent"}.`,
 );

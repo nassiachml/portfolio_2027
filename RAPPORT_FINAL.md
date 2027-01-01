@@ -6,15 +6,17 @@ Tests réalisés le 1er janvier 2027 sur le build de production, servi sous un s
 
 | Contrôle | Résultat |
 |---|---|
-| Installation, TypeScript, ESLint et build depuis un clone propre | Réussi |
-| Liens internes et fichiers | 420 vérifiés sur 12 pages, aucun cassé |
-| Débordement horizontal à 360, 390, 430, 768, 1024, 1280 et 1920 px | Aucun |
+| TypeScript, ESLint et build | Réussi |
+| Liens internes et fichiers | 409 vérifiés sur 12 pages, aucun cassé |
+| Débordement horizontal de 360 à 1920 px (8 largeurs) | Aucun |
 | Téléchargement du CV | Fichier reçu, nom et taille corrects |
 | Filtres, menu mobile, clavier, retour de focus | Réussi |
+| Panneaux de projets au clavier | Le projet ciblé revient toujours à l'écran |
 | Formulaire : validation et ouverture de la messagerie | Réussi |
 | Formulaire : succès et échec Formspree | Réussi avec des réponses simulées, pas encore avec un vrai compte |
-| Scène 3D | Fonctionne. Image fixe si les animations sont réduites, image SVG sans WebGL |
-| Repli sans CV et avec photo non détourée | Réussi |
+| Scène 3D | Fonctionne. Formes fixes si les animations sont réduites, contenu complet sans WebGL |
+| Anciennes couleurs (cyan, rose) | Aucune dans le code ni dans le CSS construit. Les captures des sites gardent leurs vraies couleurs |
+| Repli sans CV | Réussi |
 | Page 404 | Réussi |
 
 ### Lighthouse
@@ -22,10 +24,10 @@ Tests réalisés le 1er janvier 2027 sur le build de production, servi sous un s
 | Page | Performance | Accessibilité | Bonnes pratiques | SEO |
 |---|---|---|---|---|
 | Accueil, ordinateur | 100 | 100 | 100 | 100 |
-| Accueil, mobile (3 mesures) | 95, 89, 91 | 100 | 100 | 100 |
-| Page projet, mobile | 94 | 100 | 100 | 100 |
+| Accueil, mobile (3 mesures) | 87, 90, 90 | 100 | 100 | 100 |
+| Page projet, mobile | 90 | 100 | 100 | 100 |
 
-Les mesures « ordinateur » et « page projet » précèdent les derniers ajustements, limités à l'accueil mobile. Aucun test n'a été fait sur un téléphone physique ni sous Safari ou Firefox.
+Aucun test n'a été fait sur un téléphone physique ni sous Safari ou Firefox.
 
 ## Déploiement
 

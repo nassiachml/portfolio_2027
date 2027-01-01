@@ -1,15 +1,14 @@
 import ProjectExplorer from "@/components/projects/ProjectExplorer";
-import HeadingReveal from "@/components/ui/HeadingReveal";
+import Title from "@/components/ui/Title";
 import { projects } from "@/data/projects";
 
 export default function ProjectsSection() {
   return (
-    <section id="projets" className="section">
-      <div className="shell">
-        <HeadingReveal>Projets</HeadingReveal>
-        <p className="mt-6 max-w-xl text-lg text-mist">Des sites conçus pour un club, un centre culturel ou un graphiste, des visuels et des événements captés en direct.</p>
-        <ProjectExplorer projects={projects} />
+    <section id="projets" data-tone="tone-ivoire" className="tone-ivoire pt-28 md:pt-44">
+      <div className="shell pb-12 md:pb-16">
+        <Title lines={[{ text: "Mes réalisations," }, { text: "du web au plateau.", echo: true, indent: true }]} />
       </div>
+      <ProjectExplorer projects={projects} />
     </section>
   );
 }

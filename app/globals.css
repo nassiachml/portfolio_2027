@@ -3,20 +3,105 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Palette : seules couleurs du site */
+    --bordeaux: 59 32 39; /* #3B2027 */
+    --bordeaux-mid: 84 46 53; /* #542E35 */
+    --bordeaux-old: 102 56 58; /* #66383A */
+    --foret: 77 90 63; /* #4D5A3F */
+    --kaki: 147 138 97; /* #938A61 */
+    --ivoire: 244 241 234; /* #F4F1EA */
+    --blanc: 250 249 245; /* #FAF9F5 */
+    --noir: 33 29 27; /* #211D1B */
+    /* Teintes neutres tirées du kaki. Éclaircir le bordeaux donnerait du rose. */
+    --sable: 210 205 188;
+    --ombre: 93 87 76;
+  }
+
+  /*
+   * Tons : chaque section choisit le sien, les composants n'utilisent que les rôles.
+   * title : titres. echo : seconde voix des titres. action / on-action : bouton principal.
+   */
+  :root,
+  .tone-ivoire {
+    --bg: var(--ivoire);
+    --fg: var(--noir);
+    --title: var(--bordeaux);
+    --echo: var(--foret);
+    --muted: var(--ombre);
+    --line: var(--sable);
+    --action: var(--bordeaux);
+    --on-action: var(--ivoire);
+    --detail: var(--foret);
+  }
+  .tone-blanc {
+    --bg: var(--blanc);
+    --fg: var(--noir);
+    --title: var(--bordeaux);
+    --echo: var(--foret);
+    --muted: var(--ombre);
+    --line: var(--sable);
+    --action: var(--bordeaux);
+    --on-action: var(--ivoire);
+    --detail: var(--foret);
+  }
+  .tone-bordeaux,
+  .tone-bordeaux-old,
+  .tone-noir,
+  .tone-foret {
+    --bg: var(--bordeaux);
+    --fg: var(--ivoire);
+    --title: var(--ivoire);
+    --echo: var(--kaki);
+    --muted: var(--sable);
+    --line: var(--bordeaux-old);
+    --action: var(--ivoire);
+    --on-action: var(--bordeaux);
+    --detail: var(--kaki);
+  }
+  .tone-bordeaux-old {
+    --bg: var(--bordeaux-old);
+    --echo: var(--sable);
+    --line: var(--kaki);
+  }
+  .tone-noir {
+    --bg: var(--noir);
+    --line: var(--ombre);
+  }
+  .tone-foret {
+    --bg: var(--foret);
+    --echo: var(--sable);
+    --line: var(--kaki);
+    --on-action: var(--noir);
+    --detail: var(--sable);
+  }
+  .tone-kaki {
+    --bg: var(--kaki);
+    --fg: var(--noir);
+    --title: var(--noir);
+    --echo: var(--bordeaux);
+    --muted: var(--noir);
+    --line: var(--ombre);
+    --action: var(--noir);
+    --on-action: var(--ivoire);
+    --detail: var(--noir);
+  }
+  [class*="tone-"] {
+    @apply bg-bg text-fg;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    color-scheme: dark;
   }
   body {
-    @apply bg-ink font-sans text-snow antialiased;
-    line-height: 1.65;
+    @apply bg-bg font-sans text-[1.0625rem] text-fg antialiased;
+    line-height: 1.6;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold;
-    line-height: 1.1;
+    @apply font-display font-medium text-title;
+    line-height: 0.98;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
@@ -24,72 +109,108 @@
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-cyan text-ink;
+    @apply bg-foret text-ivoire;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-ice ring-offset-4 ring-offset-ink;
-    border-radius: 4px;
+    outline: 2px solid rgb(var(--detail));
+    outline-offset: 5px;
   }
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-14;
   }
-  .section {
-    @apply py-24 md:py-36;
+  .chapter {
+    @apply py-28 md:py-44;
   }
-  .heading {
-    font-size: clamp(2.25rem, 5vw, 4rem);
+  .display {
+    font-size: clamp(2.75rem, 7.6vw, 8rem);
   }
+
+  /* Bouton : une nappe de couleur monte au survol. */
   .button {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 font-medium transition-colors duration-200;
+    @apply relative isolate inline-flex min-h-[3.25rem] items-center justify-center gap-3 overflow-hidden rounded-[3px] px-6 font-medium transition-colors duration-500 ease-out;
+  }
+  .button::before {
+    content: "";
+    @apply absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-out;
+    background: rgb(var(--foret));
+  }
+  .button:hover::before,
+  .button:focus-visible::before {
+    transform: scaleY(1);
   }
   .button svg {
-    @apply transition-transform duration-300 ease-out;
+    @apply shrink-0 transition-transform duration-500 ease-out;
   }
   .button:hover svg {
     transform: translate(var(--shift-x, 0), var(--shift-y, 0));
   }
   .button-primary {
-    @apply bg-cyan text-ink hover:bg-ice;
+    background: rgb(var(--action));
+    color: rgb(var(--on-action));
   }
   .button-secondary {
-    @apply border border-line text-snow hover:border-ice hover:text-ice;
+    border: 1px solid rgb(var(--detail));
+    color: rgb(var(--fg));
   }
+  .button-primary:hover,
+  .button-primary:focus-visible,
+  .button-secondary:hover,
+  .button-secondary:focus-visible {
+    @apply text-ivoire;
+  }
+  .tone-foret .button::before {
+    background: rgb(var(--bordeaux));
+  }
+
+  /* Lien : le trait se retire puis se retrace. */
   .link {
-    @apply text-snow underline decoration-line decoration-1 underline-offset-8 transition-colors hover:text-ice hover:decoration-ice;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 0.2em;
+  }
+  .link:hover {
+    animation: redraw 0.9s cubic-bezier(0.19, 1, 0.22, 1);
   }
 }
 
-/* Portrait détouré : les bords se fondent dans la scène. */
-.portrait-fade {
-  mask-image: linear-gradient(to bottom, #000 64%, transparent 98%),
-    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
+@keyframes redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  40% { background-size: 0 1px; background-position: 100% 100%; }
+  41% { background-size: 0 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
 }
 
-.rise {
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Ouverture : les lignes du titre montent l'une après l'autre. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.line-rise {
+  display: block;
+  animation: line-rise 1.3s cubic-bezier(0.19, 1, 0.22, 1) both;
   animation-delay: var(--delay, 0ms);
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+@keyframes line-rise {
+  from { transform: translateY(112%) rotate(2.5deg); }
 }
-
-.scroll-cue {
-  animation: cue 2.4s ease-in-out infinite;
-  transform-origin: top;
+.fade-in {
+  animation: fade-in 1.2s ease-out both;
+  animation-delay: var(--delay, 0ms);
 }
-@keyframes cue {
-  0% { transform: scaleY(0); }
-  55% { transform: scaleY(1); transform-origin: top; }
-  56% { transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.unveil {
+  animation: unveil 1.4s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes unveil {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

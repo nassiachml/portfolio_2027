@@ -28,9 +28,9 @@ export default function PracticeMap({ projects }: { projects: Node[] }) {
   );
 
   return (
-    <Reveal className="mt-20 md:mt-28">
-      <h3 className="text-2xl md:text-3xl">Ce que j&apos;ai mis en pratique, et où</h3>
-      <p className="mt-3 max-w-xl text-mist">Choisissez une discipline pour voir les projets où elle a servi.</p>
+    <Reveal className="mt-28 md:mt-44">
+      <h3 className="text-[clamp(1.9rem,3.7vw,3.75rem)]">Ce que j&apos;ai mis en pratique, et où</h3>
+      <p className="mt-4 max-w-xl text-lg text-muted">Choisissez une discipline pour voir les projets où elle a servi.</p>
 
       <div className="mt-10 lg:grid lg:h-[30rem] lg:grid-cols-[auto_1fr_auto]" onMouseLeave={() => setHover(null)}>
         <ul className="flex flex-wrap gap-2 lg:h-full lg:flex-col lg:gap-0">
@@ -44,8 +44,8 @@ export default function PracticeMap({ projects }: { projects: Node[] }) {
                   setHover(null);
                 }}
                 onMouseEnter={() => setHover({ discipline })}
-                className={`min-h-11 rounded-full border px-4 py-2 text-left transition-colors duration-300 lg:border-transparent lg:px-0 lg:pr-5 lg:font-display lg:text-xl lg:font-medium lg:tracking-tight ${
-                  disciplineActive(discipline) ? "border-cyan text-ice" : "border-line text-mist hover:text-snow"
+                className={`min-h-11 rounded-[3px] border px-4 py-2 text-left transition-colors duration-300 lg:border-transparent lg:px-0 lg:pr-5 lg:font-display lg:text-2xl lg:font-medium lg:tracking-tight ${
+                  disciplineActive(discipline) ? "border-kaki text-fg" : "border-line text-muted/70 hover:text-fg"
                 }`}
               >
                 {discipline}
@@ -64,7 +64,7 @@ export default function PracticeMap({ projects }: { projects: Node[] }) {
                 fill="none"
                 vectorEffect="non-scaling-stroke"
                 className="transition-[stroke] duration-300"
-                stroke={on ? "#22D3EE" : "#223047"}
+                stroke={on ? "rgb(var(--kaki))" : "rgb(var(--line))"}
                 strokeWidth={on ? 1.75 : 1}
               />
             ))}
@@ -77,10 +77,10 @@ export default function PracticeMap({ projects }: { projects: Node[] }) {
                 href={`/projets/${project.slug}/`}
                 onMouseEnter={() => setHover({ slug: project.slug })}
                 className={`flex min-h-11 items-center transition-colors duration-300 lg:min-h-0 lg:pl-5 ${
-                  projectActive(project) ? "text-snow" : "text-mist/85 hover:text-snow"
+                  projectActive(project) ? "text-fg" : "text-muted/70 hover:text-fg"
                 }`}
               >
-                <span aria-hidden className={`mr-3 h-1.5 w-1.5 rounded-full transition-colors duration-300 ${projectActive(project) ? "bg-cyan" : "bg-line"}`} />
+                <span aria-hidden className={`mr-3 h-1.5 w-1.5 rounded-full transition-colors duration-300 ${projectActive(project) ? "bg-kaki" : "bg-line"}`} />
                 {project.title}
               </Link>
             </li>

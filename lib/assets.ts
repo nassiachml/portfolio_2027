@@ -9,7 +9,7 @@ export interface ProjectImage extends ResponsiveImage {
   name: string;
 }
 interface Assets {
-  portrait: (ResponsiveImage & { cutout: boolean }) | null;
+  portrait: ResponsiveImage | null;
   about: ResponsiveImage | null;
   projects: Record<string, ProjectImage[]>;
   cv: { available: boolean; path: string; sizeKb: number };

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, m, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,29 +8,53 @@ import CvButton from "@/components/ui/CvButton";
 import { navigation, site } from "@/data/site";
 
 export default function Header() {
-  const onHome = usePathname() === "/";
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const [atTop, setAtTop] = useState(true);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  /** Ton de la section située sous l'en-tête. */
+  const [tone, setTone] = useState("tone-ivoire");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
+  // L'en-tête s'efface à la descente, revient à la remontée, et prend la couleur de la section.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let last = window.scrollY;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const y = window.scrollY;
+      setAtTop(y < 16);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160);
+        last = y;
+      }
+      const below = document.elementsFromPoint(window.innerWidth / 2, 36).find((element) => element.closest("main, footer"));
+      const section = below?.closest<HTMLElement>("main [data-tone], footer[data-tone]");
+      if (section?.dataset.tone) setTone(section.dataset.tone);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!onHome) {
-      setActive("projets");
+      setActive(pathname.startsWith("/projets/") ? "projets" : "");
       return;
     }
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
       { rootMargin: "-40% 0px -55% 0px" },
     );
     navigation.forEach(({ id }) => {
@@ -38,7 +62,7 @@ export default function Header() {
       if (element) observer.observe(element);
     });
     return () => observer.disconnect();
-  }, [onHome]);
+  }, [onHome, pathname]);
 
   // Menu mobile : blocage du défilement, touche Échap, focus gardé entre le bouton et le menu.
   useEffect(() => {
@@ -52,11 +76,11 @@ export default function Header() {
       }
       if (event.key !== "Tab" || !toggle) return;
       const links = menuRef.current?.querySelectorAll<HTMLElement>("a");
-      const last = links?.[links.length - 1];
+      const final = links?.[links.length - 1];
       if (event.shiftKey && document.activeElement === toggle) {
         event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+        final?.focus();
+      } else if (!event.shiftKey && document.activeElement === final) {
         event.preventDefault();
         toggle.focus();
       }
@@ -72,37 +96,39 @@ export default function Header() {
     };
   }, [open]);
 
+  const shown = open || !hidden;
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      onFocus={() => setHidden(false)}
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-700 ease-out ${shown ? "" : "-translate-y-full"}`}
+    >
       <div
-        className={`relative z-10 border-b transition-colors duration-300 ${
-          scrolled || open ? "border-line/60 bg-ink/95" : "border-transparent"
-        }`}
+        className={`relative z-10 transition-colors duration-500 ${open ? "tone-bordeaux" : tone} ${atTop && !open ? "!bg-transparent" : ""}`}
       >
         <div className="shell flex h-[4.5rem] items-center justify-between">
           <Link
             href="/#accueil"
             onClick={() => setOpen(false)}
-            aria-label={`${site.name}, accueil`}
-            className="font-display text-xl font-bold tracking-tighter transition-colors hover:text-ice"
+            aria-label={`NC, ${site.name}, accueil`}
+            className="font-display text-2xl font-semibold tracking-tighter"
           >
             {site.initials}
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex xl:gap-9">
             {navigation.map(({ id, label }) => (
               <Link
                 key={id}
                 href={`/#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className={`relative py-2 text-[0.9375rem] transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:bg-cyan after:transition-transform after:duration-300 ${
-                  active === id ? "text-snow after:scale-x-100" : "text-mist after:scale-x-0 hover:text-snow"
+                className={`relative py-2 text-[0.9375rem] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-current after:transition-transform after:duration-500 after:ease-out ${
+                  active === id ? "after:origin-left after:scale-x-100" : "after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100"
                 }`}
               >
                 {label}
               </Link>
             ))}
-            <CvButton className="button button-secondary !min-h-10 !px-4 !py-1.5 text-[0.9375rem]">CV</CvButton>
+            <CvButton className="button button-secondary !min-h-10 !px-4 text-[0.9375rem]">CV</CvButton>
           </nav>
 
           <button
@@ -112,13 +138,15 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className="relative -mr-3 h-12 w-12 lg:hidden"
+            className="-mr-2 flex h-12 items-center gap-3 px-2 lg:hidden"
           >
-            <span className={`absolute left-3 right-3 top-[1.2rem] h-0.5 bg-snow transition-transform duration-300 ${open ? "translate-y-[0.25rem] rotate-45" : ""}`} />
-            <span className={`absolute left-3 right-3 top-[1.7rem] h-0.5 bg-snow transition-transform duration-300 ${open ? "-translate-y-[0.25rem] -rotate-45" : ""}`} />
+            <span aria-hidden>{open ? "Fermer" : "Menu"}</span>
+            <span aria-hidden className="relative h-4 w-4">
+              <span className="absolute left-0 top-[0.4375rem] h-0.5 w-4 bg-current" />
+              <span className={`absolute left-0 top-[0.4375rem] h-0.5 w-4 bg-current transition-transform duration-500 ease-out ${open ? "" : "rotate-90"}`} />
+            </span>
           </button>
         </div>
-        <m.div aria-hidden className="absolute inset-x-0 -bottom-px h-px origin-left bg-cyan" style={{ scaleX: progress }} />
       </div>
 
       <AnimatePresence>
@@ -126,24 +154,26 @@ export default function Header() {
           <m.div
             ref={menuRef}
             id="menu-mobile"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 overflow-y-auto bg-ink pt-[4.5rem] lg:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
+            className="tone-bordeaux fixed inset-x-0 top-0 h-dvh overflow-y-auto pt-[4.5rem] lg:hidden"
           >
-            <nav aria-label="Navigation mobile" className="shell flex min-h-full flex-col justify-between gap-10 py-8">
+            <nav aria-label="Navigation mobile" className="shell flex min-h-full flex-col justify-between gap-8 py-8">
               <ul>
                 {navigation.map(({ id, label }, index) => (
-                  <m.li key={id} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * index }}>
-                    <Link
-                      href={`/#${id}`}
-                      onClick={() => setOpen(false)}
-                      className={`block py-2.5 font-display text-3xl font-semibold tracking-tight ${active === id ? "text-cyan" : "text-snow"}`}
-                    >
-                      {label}
-                    </Link>
-                  </m.li>
+                  <li key={id} className="line-mask">
+                    <m.div initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.08 + 0.04 * index, ease: [0.19, 1, 0.22, 1] }}>
+                      <Link
+                        href={`/#${id}`}
+                        onClick={() => setOpen(false)}
+                        className={`block py-1.5 font-display text-[2.6rem] font-medium leading-[1.1] tracking-[-0.035em] ${active === id ? "text-echo" : ""}`}
+                      >
+                        {label}
+                      </Link>
+                    </m.div>
+                  </li>
                 ))}
               </ul>
               <CvButton className="button button-primary self-start" />

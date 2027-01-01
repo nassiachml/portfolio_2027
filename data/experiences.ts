@@ -7,6 +7,8 @@ export interface Experience {
   environment?: string[];
   /** Slugs de data/projects.ts */
   projects?: string[];
+  /** Affiche la photo de tournage. */
+  photo?: boolean;
 }
 
 /** Source : CV de décembre 2026. */
@@ -77,6 +79,7 @@ export const experiences: Experience[] = [
     ],
     environment: ["Caméras Canon et Blackmagic", "OBS", "Son", "Éclairage"],
     projects: ["remise-des-diplomes-iut", "festival-premieres-marches", "tedxutt-2024"],
+    photo: true,
   },
 ];
 

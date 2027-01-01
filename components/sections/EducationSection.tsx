@@ -1,59 +1,54 @@
-import { Check } from "lucide-react";
-import HeadingReveal from "@/components/ui/HeadingReveal";
 import Reveal from "@/components/ui/Reveal";
-import TimelineProgress from "@/components/sections/TimelineProgress";
-import { education, type Education } from "@/data/education";
-
-const statusLabel: Record<Education["status"], string | null> = { current: "En cours", graduated: "Diplôme obtenu", past: null };
-
-function Marker({ status }: { status: Education["status"] }) {
-  if (status === "current")
-    return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-cyan bg-ink">
-        <span className="h-2.5 w-2.5 rounded-full bg-cyan" />
-      </span>
-    );
-  if (status === "graduated")
-    return (
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-abyss text-ice">
-        <Check size={15} strokeWidth={3} />
-      </span>
-    );
-  return <span className="mx-2 mt-2 block h-3 w-3 rounded-full bg-line" />;
-}
+import Title from "@/components/ui/Title";
+import { education } from "@/data/education";
 
 export default function EducationSection() {
+  const current = education.filter(({ status }) => status === "current");
+  const [degree, ...earlier] = education.filter(({ status }) => status !== "current");
   return (
-    <section id="formation" className="section bg-deep">
+    <section id="formation" data-tone="tone-ivoire" className="tone-ivoire chapter">
       <div className="shell">
-        <HeadingReveal>Formation</HeadingReveal>
-        <div className="relative mt-14 md:mt-20">
-          <TimelineProgress />
-          <ol className="space-y-16 md:space-y-20">
-            {education.map(({ title, school, period, detail, status }) => {
-              const current = status === "current";
-              const label = statusLabel[status];
-              return (
-                <li key={title} className="relative pl-12 md:pl-20">
-                  <div aria-hidden className="absolute left-0 top-1 bg-deep py-1">
-                    <Marker status={status} />
-                  </div>
-                  <Reveal className="grid gap-3 lg:grid-cols-12 lg:gap-8">
-                    <div className="lg:col-span-3">
-                      <p className="text-lg text-snow">{period}</p>
-                      {label && <p className={current ? "font-medium text-cyan" : "text-mist"}>{label}</p>}
-                    </div>
-                    <div className="lg:col-span-9">
-                      <h3 className={current ? "max-w-3xl text-[clamp(1.75rem,3.6vw,3.25rem)]" : "max-w-2xl text-xl leading-snug md:text-2xl"}>{title}</h3>
-                      <p className={`mt-3 ${current ? "text-xl" : ""}`}>{school}</p>
-                      {detail && <p className="mt-1 text-mist">{detail}</p>}
-                    </div>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ol>
+        <Title lines={[{ text: "Un diplôme obtenu," }, { text: "un autre en cours.", echo: true, indent: true }]} />
+
+        <div className="mt-20 grid gap-16 md:mt-32 lg:grid-cols-12 lg:gap-x-10">
+          {current.map(({ title, school, period, detail }) => (
+            <Reveal key={title} className="lg:col-span-7">
+              <article className="tone-bordeaux rounded-[3px] p-7 md:p-12 lg:min-h-[32rem] lg:-ml-14 lg:rounded-l-none lg:pl-14">
+                <p className="flex items-center gap-3 font-medium">
+                  <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-kaki" />
+                  En cours
+                </p>
+                <h3 className="mt-10 max-w-[14em] text-[clamp(1.9rem,3.7vw,3.75rem)] leading-[1.02] md:mt-24">{title}</h3>
+                <div className="mt-8 grid gap-2 border-t border-line pt-5 sm:grid-cols-2">
+                  <p>{school}</p>
+                  <p className="text-muted sm:text-right">{detail}<br />{period}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+
+          <Reveal className="lg:col-span-4 lg:col-start-9 lg:mt-48" delay={0.1}>
+            <article>
+              <p className="font-medium text-foret">Diplôme obtenu</p>
+              <h3 className="mt-5 text-[clamp(1.75rem,2.6vw,2.6rem)] leading-[1.04]">{degree.title}</h3>
+              <p className="mt-6">{degree.school}</p>
+              <p className="text-muted">{degree.detail}<br />{degree.period}</p>
+            </article>
+          </Reveal>
         </div>
+
+        <Reveal className="mt-20 md:mt-28">
+          <h3 className="text-xl tracking-[-0.02em] lg:pl-[calc(100%/12*4)]">Auparavant</h3>
+          <ul className="mt-5 lg:pl-[calc(100%/12*4)]">
+            {earlier.map(({ title, school, period, detail }) => (
+              <li key={title} className="grid gap-x-10 gap-y-1 border-t border-line py-6 md:grid-cols-[1fr_1fr_auto]">
+                <p className="max-w-[26rem] font-medium">{title}</p>
+                <p className="text-muted">{school}<br />{detail}</p>
+                <p className="whitespace-nowrap text-muted">{period}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

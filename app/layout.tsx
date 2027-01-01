@@ -1,13 +1,13 @@
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import { Sora } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import MotionProvider from "@/components/layout/MotionProvider";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz"], variable: "--font-display", display: "swap" });
 
 // Sous GitHub Pages, site.url contient déjà le sous-chemin du dépôt.
 const shareImage = { url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}. ${site.signature}` };
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [shareImage] },
 };
 
-export const viewport: Viewport = { themeColor: "#080B13", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#F4F1EA", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${sora.variable} ${GeistSans.variable}`}>
+    <html lang="fr" className={`${display.variable} ${GeistSans.variable}`}>
       <body>
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionProvider>
           <Header />
-          <main id="contenu" tabIndex={-1} className="outline-none focus-visible:ring-0">{children}</main>
+          <main id="contenu" tabIndex={-1} className="outline-none">{children}</main>
           <Footer />
         </MotionProvider>
       </body>

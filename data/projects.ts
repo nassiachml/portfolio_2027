@@ -10,14 +10,18 @@ export const disciplines = [
 ] as const;
 export type Discipline = (typeof disciplines)[number];
 
+/** Fond du projet dans la galerie et sur sa page (voir les tons dans app/globals.css). */
+export type Tone = "tone-foret" | "tone-bordeaux" | "tone-bordeaux-old" | "tone-kaki" | "tone-noir";
+
 /**
  * Pour ajouter des captures : les déposer dans assets/projects/<slug>/ (01-..., 02-...).
- * La première sert de couverture. Les champs facultatifs absents sont masqués sur le site.
+ * La première sert de couverture, un nom finissant par "mobile" est présenté comme un téléphone. Les champs facultatifs absents sont masqués sur le site.
  */
 export interface Project {
   slug: string;
   title: string;
   category: Category;
+  tone: Tone;
   summary: string;
   role: string;
   period?: string;
@@ -40,6 +44,7 @@ export const projects: Project[] = [
     slug: "as-chartreux-troyes",
     title: "AS Chartreux Troyes",
     category: "Développement",
+    tone: "tone-foret",
     summary: "Site officiel d'un club de football, avec inscriptions et dons en ligne.",
     role: "Conception et développement",
     period: "Avril – juillet 2025",
@@ -66,6 +71,7 @@ export const projects: Project[] = [
     slug: "centre-culturel-des-chartreux",
     title: "Centre Culturel des Chartreux",
     category: "Développement",
+    tone: "tone-bordeaux",
     summary: "Site du centre culturel, avec gestion des événements et inscriptions.",
     role: "Conception et développement",
     period: "Avril – juillet 2025",
@@ -82,6 +88,7 @@ export const projects: Project[] = [
     imageNote: "Captures du site en ligne, janvier 2027.",
     imageAlts: {
       "01-accueil": "Page d'accueil du site : horaires de prières et photo de lanternes sur fond sombre.",
+      "09-mobile": "Version mobile du site, avec les horaires de prières et le menu.",
       "02-rubriques": "Trois rubriques du site présentées dans des cadres en forme d'arche colorée.",
     },
   },
@@ -89,6 +96,7 @@ export const projects: Project[] = [
     slug: "makto-design",
     title: "Makto Design",
     category: "Développement",
+    tone: "tone-kaki",
     summary: "Site vitrine d'un graphiste, avec portfolio et demandes de devis.",
     role: "Développement web",
     period: "Septembre 2024",
@@ -107,6 +115,7 @@ export const projects: Project[] = [
     slug: "boxnfit",
     title: "BoxnFit",
     category: "Développement",
+    tone: "tone-noir",
     summary: "Refonte du site d'une salle de boxe : thème sur mesure, boutique et réservation.",
     role: "Conception UX/UI et développement",
     period: "Avril – juillet 2026",
@@ -127,6 +136,7 @@ export const projects: Project[] = [
     imageNote: "Captures du site en ligne, janvier 2027.",
     imageAlts: {
       "01-accueil": "Page d'accueil de BoxnFit : « La boxe, pour tous » sur une photo d'entraînement.",
+      "09-mobile": "Version mobile de la page d'accueil de BoxnFit.",
       "02-cours": "Présentation des cours de boxe pour adultes, étudiants et enfants.",
       "03-planning": "Planning des cours avec réservation en ligne.",
     },
@@ -135,6 +145,7 @@ export const projects: Project[] = [
     slug: "affiches-sira-masterclass",
     title: "Affiches Sira Masterclass",
     category: "Graphisme",
+    tone: "tone-bordeaux-old",
     summary: "Affiches et visuels pour les cours et ateliers éducatifs de Sira Masterclass.",
     role: "Création graphique, bénévole",
     period: "Depuis juillet 2025",
@@ -147,6 +158,7 @@ export const projects: Project[] = [
     slug: "remise-des-diplomes-iut",
     title: "Remise des diplômes IUT",
     category: "Audiovisuel et WebTV",
+    tone: "tone-noir",
     summary: "Captation de la remise des diplômes de l'IUT de Troyes, au Cube.",
     role: "Cadreuse",
     period: "Décembre 2024",
@@ -158,6 +170,7 @@ export const projects: Project[] = [
     slug: "festival-premieres-marches",
     title: "Festival Premières Marches",
     category: "Audiovisuel et WebTV",
+    tone: "tone-foret",
     summary: "Plateau de la cérémonie de clôture, au cinéma CGR de Troyes.",
     role: "Cheffe et technicienne plateau",
     period: "Mai 2024",
@@ -169,6 +182,7 @@ export const projects: Project[] = [
     slug: "tedxutt-2024",
     title: "TEDxUTT 2024",
     category: "Audiovisuel et WebTV",
+    tone: "tone-bordeaux",
     summary: "Émission et interviews autour de l'événement TEDxUTT, à l'UTT.",
     role: "Cheffe et technicienne plateau",
     period: "2024",
@@ -180,6 +194,7 @@ export const projects: Project[] = [
     slug: "contenus-reseaux-sociaux",
     title: "Contenus réseaux sociaux",
     category: "Communication",
+    tone: "tone-kaki",
     summary: "Création de contenus et community management pour Sira Masterclass.",
     role: "Assistante community manager, bénévole",
     period: "Depuis juillet 2025",

@@ -1,9 +1,9 @@
-import About from "@/components/sections/About";
 import ContactSection from "@/components/sections/ContactSection";
-import CvSection from "@/components/sections/CvSection";
 import EducationSection from "@/components/sections/EducationSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import Hero from "@/components/sections/Hero";
+import Journey from "@/components/sections/Journey";
+import Thread from "@/components/scene/Thread";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import { contact, site } from "@/data/site";
@@ -22,13 +22,13 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      <Thread />
       <Hero />
-      <About />
+      <Journey />
       <EducationSection />
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />
-      <CvSection />
       <ContactSection />
     </>
   );

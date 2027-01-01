@@ -1,72 +1,78 @@
-# Spécifications de design : Digital Frontier
+# Spécifications de design
 
 ## Idée directrice
 
-Une sphère de particules représente un système numérique vivant. Le portrait se tient au centre, sans cadre : la personne est au cœur du système. Tout le reste du site est volontairement calme, pour que cette scène reste le seul moment spectaculaire.
+Un récit en sept séquences plutôt qu'une suite de blocs. Une même matière de particules traverse le site et change de forme selon ce qui est raconté : orbites à l'accueil, « hello / bonjour » pour les langues, squelette de page pour le web, trois couches reliées pour l'ingénierie, trajectoire ouverte pour la suite.
 
-Le motif du réseau revient une seconde fois, avec une fonction : dans « À propos », une carte relie les disciplines aux projets où elles ont servi.
+## Référence : tessere.fr
+
+| Principe retenu | Traduction ici |
+|---|---|
+| Une matière continue qui se transforme | Particules qui illustrent chaque étape du parcours |
+| Titres en deux tons, très grands | Titres bordeaux et vert, ou ivoire et kaki |
+| Une idée par écran | Un écran par étape, puis par projet web |
+| Grand visuel, légende décalée | Panneaux de projets asymétriques |
+
+La police, la galaxie, les boutons, le fond toujours noir et les textes de Tessere n'ont pas été repris.
 
 ## Couleurs
 
-Déclarées dans `tailwind.config.ts`.
+Déclarées une seule fois dans `app/globals.css`, sous forme de variables.
 
-| Jeton | Valeur | Usage |
+| Variable | Valeur | Usage |
 |---|---|---|
-| `ink` | #080B13 | Fond principal |
-| `deep` | #0D1421 | Fond secondaire |
-| `surface` | #111827 | Champs, visuels |
-| `cyan` | #22D3EE | Action principale, état actif |
-| `ice` | #67E8F9 | Survol, liens |
-| `abyss` | #164E63 | Profondeur, traits secondaires |
-| `snow` | #F8FAFC | Texte principal |
-| `mist` | #94A3B8 | Texte secondaire |
-| `line` | #263449 | Filets |
+| `--bordeaux` | #3B2027 | Titres, sections sombres, action principale |
+| `--bordeaux-mid` | #542E35 | Réserve, nuance intermédiaire |
+| `--bordeaux-old` | #66383A | Filets sur fond sombre, un projet |
+| `--foret` | #4D5A3F | Seconde voix des titres, survol, projets |
+| `--kaki` | #938A61 | Détails et seconde voix sur fond sombre |
+| `--ivoire` | #F4F1EA | Fond clair principal |
+| `--blanc` | #FAF9F5 | Fond clair secondaire |
+| `--noir` | #211D1B | Texte, pied de page |
+| `--sable`, `--ombre` | dérivées du kaki | Filets et textes secondaires |
 
-Le cyan signale une action ou un état. Il ne sert pas de décoration.
+Le bordeaux n'est jamais éclairci par transparence : il virerait au rose.
+
+Chaque section choisit un ton (`tone-ivoire`, `tone-bordeaux`, `tone-foret`...). Le ton fixe des rôles (`--bg`, `--title`, `--echo`, `--action`...) et les composants n'utilisent que ces rôles. Pour changer une couleur, il suffit donc de modifier la variable.
 
 ## Typographie
 
-- **Sora** pour les titres : géométrique, large, affirmée.
-- **Geist** pour le texte : neutre et très lisible. Police embarquée, sans requête externe.
+- **Bricolage Grotesque** pour les titres, jusqu'à 208 px.
+- **Geist** pour le texte.
 
-## Mise en page
+Les deux polices sont servies par le site, sans requête externe.
 
-- Grille de 12 colonnes, largeur maximale de 1320 px.
-- Filets et espace plutôt que cartes. Chaque section a sa propre structure :
+## Séquences
 
-| Section | Structure |
-|---|---|
-| Accueil | Texte à gauche, scène à droite. Sur mobile, scène au-dessus |
-| À propos | Mise en page éditoriale, photo, carte disciplines / projets |
-| Formation | Ligne de temps verticale, formation en cours agrandie |
-| Expériences | Titre fixe à gauche, missions à droite |
-| Compétences | Grille irrégulière séparée par des filets, sans niveaux chiffrés |
-| Projets | Grille asymétrique filtrable, une page par projet |
-| CV | Bandeau d'action |
-| Contact | Coordonnées en grand, formulaire |
+| Séquence | Ton | Structure |
+|---|---|---|
+| Accueil | Ivoire | Titre en escalier, portrait de 200 px au plus (120 px sur mobile) |
+| Parcours | Bordeaux | Trois étapes, des langues à l'ingénierie |
+| Formation | Ivoire | Formation en cours dans un bloc sombre, puis liste |
+| Expériences | Blanc cassé | Titres décalés, filets, photo de plateau |
+| Compétences | Bordeaux | Liste typographique, puis carte disciplines / projets |
+| Projets | Un ton par projet | Un écran par site web, affiches en quinconce |
+| Et maintenant ? | Bordeaux | Stage recherché, CV, formulaire |
+
+Un projet sans image réelle reçoit un signe abstrait. Il n'imite jamais une capture.
 
 ## Scène 3D
 
-- React Three Fiber, sans Drei : aucune de ses aides n'était nécessaire.
-- Points répartis selon une spirale de Fibonacci, animés dans le shader (aucun calcul par point côté processeur).
-- Liaisons entre points voisins, parcourues par des impulsions lumineuses. Deux orbites discrètes.
-- Réaction légère à la souris et au défilement.
+React Three Fiber, dans un canvas unique placé entre les fonds et les textes.
 
 | Situation | Comportement |
 |---|---|
-| Chargement | Image SVG de la sphère, remplacée quand la scène est prête |
-| Ordinateur | 2 200 points |
-| Mobile | 800 points, définition réduite, démarrage au premier geste ou après 4 s |
-| Machine modeste | 800 points, définition réduite |
-| Images par seconde trop basses | Définition réduite, puis scène figée |
-| Hors écran | Rendu suspendu |
-| `prefers-reduced-motion` | Une seule image fixe |
-| Pas de WebGL, ou économie de données | Image SVG conservée |
+| Ordinateur | 3 200 points |
+| Mobile | 1 300 points, démarrage au premier geste ou après 4 s. Les formes défilent avec leur étape |
+| Images par seconde trop basses | Définition réduite, puis rendu pendant le défilement seulement |
+| Hors des sections concernées | Rendu suspendu |
+| Animations réduites | Formes fixes, sans transition |
+| Pas de WebGL | Pas de scène, contenu complet |
 
 ## Mouvement
 
-Framer Motion, chargé en version allégée. Une seule apparition par bloc, courte, jamais rejouée. Le mouvement est coupé si le système le demande.
+Titres révélés ligne par ligne, images dévoilées, léger décalage des captures mobiles, panneaux de projets qui se recouvrent. Chaque animation joue une seule fois. Tout est coupé si le système demande moins d'animations.
 
 ## Données
 
-Tout le contenu vit dans `data/`. Un champ absent masque sa rubrique : le site n'affiche jamais « à compléter ». Une version anglaise pourra s'ajouter en dupliquant ce dossier par langue.
+Tout le contenu vit dans `data/`. Un champ absent masque sa rubrique.

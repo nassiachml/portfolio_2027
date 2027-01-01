@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import NeuralSphere from "@/components/3d/NeuralSphere";
+import Title from "@/components/ui/Title";
 
 export const metadata: Metadata = { title: "Page introuvable" };
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[90svh] items-center overflow-hidden">
-      <NeuralSphere className="absolute -right-[20%] top-1/2 aspect-square w-[min(90vw,44rem)] -translate-y-1/2 opacity-60 lg:right-0" />
-      <div className="shell relative">
-        <h1 className="max-w-2xl text-[clamp(2.5rem,7vw,5.5rem)]">Cette page n&apos;existe pas</h1>
-        <p className="mt-6 max-w-md text-lg text-mist">Erreur 404. Le lien est peut-être ancien ou mal recopié.</p>
+    <section data-tone="tone-bordeaux" className="tone-bordeaux flex min-h-svh items-end">
+      <div className="shell pb-20 pt-32">
+        <h1 className="sr-only">Page introuvable</h1>
+        <Title className="text-[clamp(3rem,10vw,11rem)] leading-[0.9] tracking-[-0.04em]" lines={[{ text: "Cette page" }, { text: "n'existe pas.", echo: true, indent: true }]} />
+        <p className="mt-10 max-w-md text-xl text-muted">Erreur 404. Le lien est peut-être ancien ou mal recopié.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/" className="button button-primary">Retour à l&apos;accueil</Link>
           <Link href="/#projets" className="button button-secondary">Voir les projets</Link>

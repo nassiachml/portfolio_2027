@@ -1,58 +1,53 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useRef, useState } from "react";
-import { asset } from "@/lib/assets";
-import type { SceneProps } from "./SphereScene";
+import { Component, useCallback, useEffect, useState } from "react";
+import type { SceneProps } from "./ThreadScene";
 
-const SphereScene = dynamic(() => import("./SphereScene"), { ssr: false });
+const ThreadScene = dynamic(() => import("./ThreadScene"), { ssr: false });
 
-type Quality = Pick<SceneProps, "points" | "hubs" | "maxDpr" | "still">;
+type Quality = Pick<SceneProps, "count" | "maxDpr" | "still">;
 
-/** Choisit un niveau de rendu, ou null pour garder l'image statique. */
+/** Choisit un niveau de rendu, ou null : la page reste complète sans la scène. */
 function detectQuality(): Quality | null {
   const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   if (device.connection?.saveData) return null;
-  const probe = document.createElement("canvas");
-  const context = probe.getContext("webgl2");
+  const context = document.createElement("canvas").getContext("webgl2");
   if (!context) return null;
   context.getExtension("WEBGL_lose_context")?.loseContext();
-
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const modest = window.innerWidth < 768 || (device.hardwareConcurrency ?? 8) <= 4 || (device.deviceMemory ?? 8) <= 4;
-  return modest ? { points: 800, hubs: 130, maxDpr: 1.5, still } : { points: 2200, hubs: 260, maxDpr: 1.75, still };
+  return modest ? { count: 1300, maxDpr: 1.5, still } : { count: 3200, maxDpr: 1.75, still };
 }
 
-/** Toute erreur WebGL laisse l'image statique en place. */
-class SceneBoundary extends Component<{ children: React.ReactNode; onError: () => void }, { failed: boolean }> {
+/** Une erreur WebGL retire la scène sans toucher au reste. */
+class SceneBoundary extends Component<{ children: React.ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.onError();
   }
   render() {
     return this.state.failed ? null : this.props.children;
   }
 }
 
-export default function NeuralSphere({ className = "" }: { className?: string }) {
-  const container = useRef<HTMLDivElement>(null);
+/**
+ * Le fil : une même matière de particules qui accompagne la lecture,
+ * de l'accueil au parcours, puis au contact.
+ */
+export default function Thread() {
   const [quality, setQuality] = useState<Quality | null>(null);
   const [ready, setReady] = useState(false);
   const [running, setRunning] = useState(true);
   const onReady = useCallback(() => setReady(true), []);
-  const onError = useCallback(() => setReady(false), []);
 
-  // La 3D n'est téléchargée qu'une fois la page chargée et le navigateur disponible.
-  // Sur mobile, elle attend en plus le premier geste (ou 4 s) pour ne pas gêner la lecture.
+  // Téléchargée une fois la page chargée. Sur mobile, au premier geste ou après 4 s.
   useEffect(() => {
     const gestures = ["pointerdown", "touchstart", "scroll", "keydown"] as const;
     let idle = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let started = false;
-    const start = () => setQuality(detectQuality());
+    const start = () => document.fonts.ready.then(() => setQuality(detectQuality()));
     const whenIdle = () => {
       if (started) return;
       started = true;
@@ -76,28 +71,28 @@ export default function NeuralSphere({ className = "" }: { className?: string })
   }, []);
 
   useEffect(() => {
-    if (!container.current) return;
-    const observer = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting));
-    observer.observe(container.current);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+      setRunning(visible.size > 0);
+    });
+    ["accueil", "a-propos", "contact"].forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={container} aria-hidden data-scene={ready ? "webgl" : "static"} className={`pointer-events-none ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={asset("/generated/sphere.svg")}
-        alt=""
-        width={500}
-        height={500}
-        className={`absolute inset-[9%] h-[82%] w-[82%] transition-opacity duration-1000 ${ready ? "opacity-0" : "opacity-80"}`}
-      />
+    <div
+      aria-hidden
+      data-scene={ready ? "webgl" : "off"}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-10 h-lvh transition-opacity duration-700 ${ready && running ? "opacity-100" : "opacity-0"}`}
+    >
       {quality && (
-        <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <SceneBoundary onError={onError}>
-            <SphereScene {...quality} running={running} onReady={onReady} />
-          </SceneBoundary>
-        </div>
+        <SceneBoundary>
+          <ThreadScene {...quality} running={running} onReady={onReady} />
+        </SceneBoundary>
       )}
     </div>
   );

@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
-import NeuralSphere from "@/components/3d/NeuralSphere";
+import { ArrowRight } from "lucide-react";
 import CvButton from "@/components/ui/CvButton";
 import Picture from "@/components/ui/Picture";
 import { site } from "@/data/site";
@@ -7,71 +6,51 @@ import { assets } from "@/lib/assets";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
-function Portrait() {
-  const { portrait } = assets;
-  if (!portrait) return null;
-  const sizes = "(min-width: 1024px) 420px, 260px";
-  const alt = `Portrait de ${site.name}`;
-  return portrait.cutout ? (
-    <Picture image={portrait} alt={alt} sizes={sizes} priority className="portrait-fade absolute inset-x-[10%] bottom-[7%] w-[80%]" />
-  ) : (
-    <Picture
-      image={portrait}
-      alt={alt}
-      sizes={sizes}
-      priority
-      className="absolute inset-x-[23%] top-[17%] h-[66%] w-[54%] object-cover [border-radius:50%_50%_22%_5%/42%_42%_18%_4%]"
-    />
-  );
-}
+/** Les lignes du titre se décalent comme un escalier. */
+const steps = ["", "pl-[0.95em] lg:pl-[1.15em]", "pl-[0.32em]"];
 
 export default function Hero() {
   return (
-    <section id="accueil" className="relative overflow-hidden lg:min-h-[46rem] lg:[height:min(100svh,62rem)]">
-      <div className="shell grid h-full items-center pb-16 pt-[4.5rem] lg:grid-cols-12 lg:pb-10">
-        <div className="relative mx-auto aspect-square w-[min(76vw,20rem)] sm:w-[26rem] lg:order-2 lg:col-span-5 lg:mx-0 lg:w-full lg:scale-[1.12]">
-          <div aria-hidden className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.2),transparent_68%)]" />
-          <NeuralSphere className="absolute -inset-[9%]" />
-          <div className="rise absolute inset-0" style={delay(150)}>
-            <Portrait />
-          </div>
+    <section id="accueil" data-tone="tone-ivoire" className="tone-ivoire overflow-hidden">
+      <div className="shell relative z-20 flex min-h-svh flex-col pb-10 pt-[5.75rem] lg:pb-[5svh]">
+        <div className="fade-in flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1" style={delay(500)}>
+          <p className="font-display text-2xl font-medium tracking-[-0.03em] text-title md:text-3xl">{site.name}</p>
+          <p className="hidden font-medium text-foret md:block">{site.availability}</p>
         </div>
 
-        <div className="relative -mt-6 lg:order-1 lg:col-span-7 lg:mt-0 lg:pr-6">
-          <h1>
-            <span className="block text-xl font-medium tracking-tight text-ice sm:text-2xl">{site.name}</span>
-            <span lang="en" className="mt-4 block text-[clamp(2.1rem,10vw,3.5rem)] lg:text-[clamp(3.5rem,6.1vw,5.75rem)] leading-[0.98] tracking-[-0.045em] lg:mt-6">
-              {site.signature}
-            </span>
-          </h1>
-          <p className="rise mt-5 max-w-xl leading-relaxed text-mist sm:text-lg lg:mt-8" style={delay(120)}>
-            {site.intro}
-          </p>
-          <p className="rise mt-5 flex items-center gap-3 font-medium lg:mt-6 text-snow" style={delay(200)}>
-            <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-cyan shadow-[0_0_0_4px_rgba(34,211,238,0.18)]" />
-            {site.availability}
-          </p>
-          <div className="rise mt-6 flex flex-wrap items-center gap-3 lg:mt-8" style={delay(280)}>
-            <a href="#projets" className="button button-primary [--shift-x:3px]">
-              Découvrir mes projets
-              <ArrowRight size={18} aria-hidden />
-            </a>
-            <CvButton />
-            <a href="#contact" className="button !px-3 text-snow hover:text-ice">
-              Me contacter
-            </a>
+        <h1 className="my-auto py-7 lg:py-[2.5svh] text-[15.4vw] lg:text-[clamp(5rem,min(11.8vw,27svh-86px),13rem)] leading-[0.86] tracking-[-0.04em]">
+          <span className="sr-only">{site.name}. </span>
+          <span lang="en">
+            {site.signatureLines.map((line, index) => (
+              <span key={line} className={`line-mask ${steps[index]}`}>
+                <span className="line-rise" style={delay(90 * index)}>{line} </span>
+              </span>
+            ))}
+          </span>
+        </h1>
+
+        <div className="grid items-end gap-8 sm:grid-cols-[1fr_auto] lg:grid-cols-12">
+          <div className="fade-in order-2 sm:order-1 lg:col-span-6" style={delay(650)}>
+            <p className="max-w-[34rem] text-xl leading-snug md:text-2xl md:leading-snug">{site.role}</p>
+            <p className="mt-3 max-w-[30rem] text-muted">{site.pitch}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#projets" className="button button-primary [--shift-x:4px]">
+                Découvrir mes projets
+                <ArrowRight size={18} aria-hidden />
+              </a>
+              <CvButton />
+            </div>
           </div>
+          {assets.portrait && (
+            <div className="order-1 flex items-end gap-5 sm:order-2 lg:col-span-3 lg:col-start-10 lg:justify-end">
+              <div className="unveil w-[7.5rem] shrink-0 overflow-hidden rounded-[3px] md:w-[12.5rem] lg:w-[min(12.5rem,24svh)]" style={delay(450)}>
+                <Picture image={assets.portrait} alt={`Portrait de ${site.name}`} sizes="(min-width: 768px) 200px, 120px" priority className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
+              </div>
+              <p className="fade-in max-w-[9rem] font-medium leading-snug text-foret md:hidden" style={delay(700)}>{site.availability}</p>
+            </div>
+          )}
         </div>
       </div>
-
-      <a
-        href="#a-propos"
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-sm text-mist transition-colors hover:text-ice lg:[@media(min-height:800px)]:flex"
-      >
-        <span className="sr-only">Aller à la section suivante</span>
-        <span aria-hidden className="scroll-cue h-10 w-px bg-cyan" />
-        <ArrowDown size={16} aria-hidden />
-      </a>
     </section>
   );
 }

@@ -80,16 +80,16 @@ export default function ContactForm() {
     onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => update(field, event.target.value),
     "aria-invalid": errors[field] ? true : undefined,
     "aria-describedby": errors[field] ? `${field}-erreur` : undefined,
-    className: `mt-2 w-full rounded-lg border bg-surface px-4 py-3 text-snow transition-colors focus:border-cyan focus:outline-none focus-visible:ring-0 ${
-      errors[field] ? "border-red-400" : "border-[#4B5F7C] hover:border-mist"
+    className: `mt-1 w-full border-b bg-transparent py-3 text-lg text-fg transition-colors duration-300 focus:border-fg focus:outline-none focus:[box-shadow:0_1px_0_rgb(var(--fg))] ${
+      errors[field] ? "border-fg" : "border-kaki hover:border-fg"
     }`,
   });
   const error = (field: Field) =>
-    errors[field] && <p id={`${field}-erreur`} className="mt-2 text-sm text-red-300">{errors[field]}</p>;
+    errors[field] && <p id={`${field}-erreur`} className="mt-2 font-medium"><span aria-hidden>↑ </span>{errors[field]}</p>;
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={submit} noValidate className="space-y-8">
+      <div className="grid gap-8 sm:grid-cols-2">
         <div>
           <label htmlFor="nom">Nom</label>
           <input type="text" autoComplete="name" required {...control("nom")} />
@@ -102,12 +102,12 @@ export default function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="sujet">Sujet <span className="text-mist">(facultatif)</span></label>
+        <label htmlFor="sujet">Sujet <span className="text-muted">(facultatif)</span></label>
         <input type="text" {...control("sujet")} />
       </div>
       <div>
         <label htmlFor="message">Message</label>
-        <textarea rows={6} required {...control("message")} />
+        <textarea rows={5} required {...control("message")} />
         {error("message")}
       </div>
       {/* Piège à robots, invisible pour les visiteurs. */}
@@ -116,7 +116,7 @@ export default function ContactForm() {
         {status === "sending" ? "Envoi en cours…" : online ? "Envoyer le message" : "Ouvrir dans ma messagerie"}
         <Send size={17} aria-hidden />
       </button>
-      <p role="status" className={`min-h-[1.65em] ${status === "error" ? "text-red-300" : "text-ice"}`}>{messages[status]}</p>
+      <p role="status" className={`min-h-[1.65em] ${status === "error" ? "font-medium" : ""}`}>{messages[status]}</p>
     </form>
   );
 }
