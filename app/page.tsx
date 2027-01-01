@@ -1,35 +1,22 @@
-import ContactSection from "@/components/sections/ContactSection";
-import EducationSection from "@/components/sections/EducationSection";
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import Hero from "@/components/sections/Hero";
-import Journey from "@/components/sections/Journey";
-import Thread from "@/components/scene/Thread";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import SkillsSection from "@/components/sections/SkillsSection";
-import { contact, site } from "@/data/site";
-
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: `${site.url}/`,
-  email: `mailto:${contact.email}`,
-  sameAs: [contact.linkedin],
-  affiliation: { "@type": "CollegeOrUniversity", name: "Université de Technologie de Troyes" },
-};
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import Education from "@/components/Education";
+import Experience from "@/components/Experience";
+import Hero from "@/components/Hero";
+import Portfolio from "@/components/Portfolio";
+import Skills from "@/components/Skills";
+import Shell from "@/components/portfolio/Shell";
 
 export default function Home() {
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <Thread />
+    <Shell>
       <Hero />
-      <Journey />
-      <EducationSection />
-      <ExperienceSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ContactSection />
-    </>
+      <Portfolio />
+      <About />
+      <Experience />
+      <Education />
+      <Skills />
+      <Contact />
+    </Shell>
   );
 }

@@ -1,24 +1,37 @@
-# dépendances
-/node_modules
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Next.js
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
 /.next/
 /out/
-next-env.d.ts
-*.tsbuildinfo
 
-# Généré par scripts/prepare-assets.mjs
-/public/generated/
-/data/assets.generated.json
+# production
+/build
 
-# Environnement local
-.env*.local
-
-# Divers
+# misc
 .DS_Store
 *.pem
-npm-debug.log*
 
-# Originaux déposés à la racine (les versions utiles sont dans assets/ et public/documents/)
-/CV_*.pdf
-/photo_de_profil.png
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
