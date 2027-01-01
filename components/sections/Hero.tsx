@@ -40,7 +40,7 @@ export default function Hero() {
         <div className="relative -mt-6 lg:order-1 lg:col-span-7 lg:mt-0 lg:pr-6">
           <h1>
             <span className="block text-xl font-medium tracking-tight text-ice sm:text-2xl">{site.name}</span>
-            <span lang="en" className="mt-4 block text-[clamp(2.1rem,10.2vw,3.5rem)] lg:text-[clamp(3.5rem,6.1vw,5.75rem)] leading-[0.98] tracking-[-0.045em] lg:mt-6">
+            <span lang="en" className="mt-4 block text-[clamp(2.1rem,10vw,3.5rem)] lg:text-[clamp(3.5rem,6.1vw,5.75rem)] leading-[0.98] tracking-[-0.045em] lg:mt-6">
               {site.signature}
             </span>
           </h1>
