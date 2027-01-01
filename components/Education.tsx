@@ -5,7 +5,7 @@ const [current, ...past] = education;
 
 export default function Education() {
   return (
-    <section id="education" className="tone-blanc py-24 md:py-36">
+    <section id="education" className="bande tone-blanc py-24 md:py-36">
       <div className="shell grid gap-x-10 gap-y-14 md:grid-cols-12">
         <div className="md:col-span-12">
           <Title lines={[{ text: "Formation" }]} />

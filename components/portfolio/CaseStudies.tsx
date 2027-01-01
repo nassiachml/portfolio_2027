@@ -16,7 +16,7 @@ export default function CaseStudies() {
   const featured = caseStudies.slice(0, layouts.length);
   const others = caseStudies.slice(layouts.length);
   return (
-    <section id="etudes-de-cas" className="tone-blanc py-24 md:py-36">
+    <section id="etudes-de-cas" className="bande tone-blanc py-24 md:py-36">
       <div className="shell">
         <Title lines={[{ text: "Des sites web," }, { text: "projet par projet", echo: true, indent: true }]} />
 

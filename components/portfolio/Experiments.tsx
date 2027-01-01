@@ -15,7 +15,7 @@ export default function Experiments() {
   const [active, setActive] = useState(experiments[0].id);
   const openSheet = useProjectSheet();
   return (
-    <section id="experimentations" className="tone-ivoire py-24 md:py-36">
+    <section id="experimentations" className="bande tone-ivoire py-24 md:py-36">
       <div className="shell">
         <Title lines={[{ text: "Outils et" }, { text: "expérimentations", echo: true }]} />
         <p className="mt-8 max-w-[34rem] text-lg">Treize petits projets codés pour apprendre, jouer ou rendre service. Chacun s’essaie en ligne.</p>

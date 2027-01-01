@@ -32,7 +32,7 @@ export default function CaseStudyPage({ params }: Props) {
   return (
     <Shell>
       <article>
-        <header className="shell pb-14 pt-12 md:pb-20 md:pt-20">
+        <header data-forme="orbits" className="shell pb-14 pt-12 md:pb-20 md:pt-20">
           <h1 className="text-[clamp(2.9rem,9.5vw,9.5rem)] !leading-[0.92] !tracking-[-0.045em]">{project.shortTitle}</h1>
           <div className="mt-10 grid gap-x-10 gap-y-8 md:mt-16 md:grid-cols-12">
             <p className="font-display text-[clamp(1.5rem,2.5vw,2.4rem)] font-medium leading-[1.15] tracking-[-0.02em] text-t-title md:col-span-6">{project.summary}</p>
@@ -120,7 +120,7 @@ export default function CaseStudyPage({ params }: Props) {
         </div>
       </article>
 
-      <nav aria-label="Étude suivante" className="tone-vin">
+      <nav aria-label="Étude suivante" data-forme="horizon" className="bande tone-vin">
         <Link href={`/projets/${next.slug}`} className="shell group block py-20 md:py-28">
           <span className="text-t-muted">Étude suivante</span>
           <span className="mt-4 block font-display text-[clamp(2.5rem,7.5vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.04em] transition-colors duration-500 group-hover:text-t-echo">

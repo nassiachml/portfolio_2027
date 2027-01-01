@@ -4,7 +4,7 @@ import { Title } from "./portfolio/Reveal";
 
 export default function Skills() {
   return (
-    <section id="skills" className="tone-ivoire py-24 md:py-36">
+    <section id="skills" className="bande tone-ivoire py-24 md:py-36">
       <div className="shell">
         <Title lines={[{ text: "Compétences" }]} />
         <dl className="mt-14 border-b border-t-line md:mt-20">

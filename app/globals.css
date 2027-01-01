@@ -240,13 +240,50 @@
 @keyframes ligne {
   from { transform: translateY(110%); }
 }
-.devoile {
-  animation: devoile 1.3s cubic-bezier(0.19, 1, 0.22, 1) both;
-  animation-delay: var(--delai, 0ms);
+/* Portrait : il flotte seul et grandit légèrement au survol. */
+.medaillon {
+  animation: medaillon-entree 1.2s 0.45s cubic-bezier(0.19, 1, 0.22, 1) both, medaillon 7s 0.45s ease-in-out infinite;
 }
-@keyframes devoile {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0); }
+.medaillon img {
+  box-shadow: 0 1.25rem 2.5rem -1rem rgb(59 32 39 / 0.45);
+  transition: scale 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.medaillon:hover img {
+  scale: 1.06;
+}
+@keyframes medaillon-entree {
+  from { opacity: 0; scale: 0.8; }
+}
+@keyframes medaillon {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(5px, -11px) rotate(1.5deg); }
+  65% { transform: translate(-5px, 7px) rotate(-1.5deg); }
+}
+
+/* Particules 3D : au-dessus des fonds de section, derrière tout le contenu. */
+.scene {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.scene[data-pret="oui"] {
+  opacity: 1;
+}
+.pf .bande {
+  position: relative;
+  background: none;
+}
+.pf .bande::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: rgb(var(--t-bg));
 }
 
 /* Fiche d'un projet */
@@ -265,7 +302,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ligne > span,
-  .devoile,
+  .medaillon,
   .fiche[open] {
     animation: none;
   }

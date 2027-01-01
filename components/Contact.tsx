@@ -8,7 +8,7 @@ import { Reveal, Title } from "./portfolio/Reveal";
 
 export default function Contact() {
   return (
-    <section id="contact" className="tone-vin py-24 md:py-40">
+    <section id="contact" className="bande tone-vin py-24 md:py-40">
       <div className="shell">
         <Title className="text-[clamp(2.9rem,9.2vw,9.5rem)] !leading-[0.94]" lines={[{ text: "Un stage" }, { text: "à pourvoir ?", echo: true, indent: true }]} />
         <Reveal className="mt-16 grid gap-x-10 gap-y-12 md:mt-24 md:grid-cols-12">

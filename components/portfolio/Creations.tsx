@@ -13,7 +13,7 @@ const creations = projects.filter(({ level }) => level === 4);
 export default function Creations() {
   const openSheet = useProjectSheet();
   return (
-    <section id="creations" className="tone-foret py-24 md:py-36">
+    <section id="creations" className="bande tone-foret py-24 md:py-36">
       <div className="shell">
         <Title lines={[{ text: "L’image," }, { text: "la marque et le plateau", echo: true, indent: true }]} />
         <div className="mt-20 space-y-20 md:mt-28 md:space-y-28">

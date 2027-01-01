@@ -12,7 +12,7 @@ const published = experiences.filter((experience) => experience.published);
 export default function Experience() {
   const openSheet = useProjectSheet();
   return (
-    <section id="experience" className="tone-ivoire py-24 md:py-36">
+    <section id="experience" className="bande tone-ivoire py-24 md:py-36">
       <div className="shell grid gap-x-10 gap-y-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">

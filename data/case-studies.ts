@@ -22,33 +22,29 @@ const seoWork = (id: number) =>
     .find((project) => project.id === id)!
     .sections.filter(({ title }) => !/^(Contexte|Stack technique|Résultats?)$/.test(title));
 
+/** L’ordre de cette liste est celui de l’accueil et de l’index. */
 export const caseStudies: CaseStudy[] = [
   {
-    id: 2,
-    slug: "centre-culturel-des-chartreux",
-    role: "Conception et développement",
-    period: "Avril à juillet 2025",
+    id: 36,
+    slug: "boxnfit",
+    role: "Conception UX/UI, développement WordPress et SEO",
+    period: "Avril à juillet 2026",
     context:
-      "Projet réalisé pendant mon stage chez Ycom Digitale. Le centre culturel avait besoin d’un nouveau site, capable de gérer les inscriptions à ses cours.",
-    objectives: ["Refondre entièrement le site.", "Permettre l’inscription et le paiement en ligne.", "Donner aux élèves un espace personnel."],
+      "Projet réalisé pendant mon stage chez KSPORTS. La salle de boxe troyenne voulait être trouvée localement, notamment par les étudiants et par les personnes qui comparent les clubs.",
+    objectives: ["Passer d’un thème Divi à un thème sur mesure.", "Répondre à des recherches locales précises."],
     work: [
       {
-        title: "Inscription",
+        title: "Refonte du site",
         items: [
-          "Développement d’un plugin WordPress dédié.",
-          "Formulaire avec validation et enregistrement en base de données.",
-          "Paiement avec Stripe et PayPal, réalisé en mode test.",
-          "Redirection après paiement et e-mail de confirmation.",
+          "Conception UX/UI et modèles de pages personnalisés.",
+          "Intégration de la boutique WooCommerce et du parcours de réservation Bsport.",
+          "Migration, tests responsive et mise en production.",
         ],
       },
-      { title: "Espace élève", items: ["Connexion et inscription.", "Parcours choisi, horaires et devoirs."] },
-      {
-        title: "Interface et mise en ligne",
-        items: ["Adaptation du thème Istiqbal-101.", "UX/UI et responsive design.", "Référencement et mise en ligne sur Hostinger."],
-      },
+      ...seoWork(36),
     ],
-    result: "Le site est en ligne.",
-    images: [{ src: "/captures/3c-chartreux-2.webp", alt: "Trois rubriques du site, présentées dans des cadres en forme d’arche." }],
+    result: "Le site est en ligne, avec une vingtaine de pages consacrées aux recherches locales.",
+    images: [{ src: "/captures/boxnfit-2.webp", alt: "Présentation des cours de boxe pour adultes, étudiants et enfants." }],
   },
   {
     id: 35,
@@ -85,26 +81,31 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    id: 36,
-    slug: "boxnfit",
-    role: "Conception UX/UI, développement WordPress et SEO",
-    period: "Avril à juillet 2026",
+    id: 2,
+    slug: "centre-culturel-des-chartreux",
+    role: "Conception et développement",
+    period: "Avril à juillet 2025",
     context:
-      "Projet réalisé pendant mon stage chez KSPORTS. La salle de boxe troyenne voulait être trouvée localement, notamment par les étudiants et par les personnes qui comparent les clubs.",
-    objectives: ["Passer d’un thème Divi à un thème sur mesure.", "Répondre à des recherches locales précises."],
+      "Projet réalisé pendant mon stage chez Ycom Digitale. Le centre culturel avait besoin d’un nouveau site, capable de gérer les inscriptions à ses cours.",
+    objectives: ["Refondre entièrement le site.", "Permettre l’inscription et le paiement en ligne.", "Donner aux élèves un espace personnel."],
     work: [
       {
-        title: "Refonte du site",
+        title: "Inscription",
         items: [
-          "Conception UX/UI et modèles de pages personnalisés.",
-          "Intégration de la boutique WooCommerce et du parcours de réservation Bsport.",
-          "Migration, tests responsive et mise en production.",
+          "Développement d’un plugin WordPress dédié.",
+          "Formulaire avec validation et enregistrement en base de données.",
+          "Paiement avec Stripe et PayPal, réalisé en mode test.",
+          "Redirection après paiement et e-mail de confirmation.",
         ],
       },
-      ...seoWork(36),
+      { title: "Espace élève", items: ["Connexion et inscription.", "Parcours choisi, horaires et devoirs."] },
+      {
+        title: "Interface et mise en ligne",
+        items: ["Adaptation du thème Istiqbal-101.", "UX/UI et responsive design.", "Référencement et mise en ligne sur Hostinger."],
+      },
     ],
-    result: "Le site est en ligne, avec une vingtaine de pages consacrées aux recherches locales.",
-    images: [{ src: "/captures/boxnfit-2.webp", alt: "Présentation des cours de boxe pour adultes, étudiants et enfants." }],
+    result: "Le site est en ligne.",
+    images: [{ src: "/captures/3c-chartreux-2.webp", alt: "Trois rubriques du site, présentées dans des cadres en forme d’arche." }],
   },
   {
     id: 37,

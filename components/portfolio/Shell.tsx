@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
+import Scene from "@/components/scene/Scene";
 import { ProjectSheetProvider } from "./ProjectSheet";
 
 /** Cadre commun à l’accueil et aux études de cas. */
@@ -10,7 +11,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <ProjectSheetProvider>
-        <div className="pf tone-ivoire min-h-screen">
+        <div className="pf tone-ivoire relative isolate min-h-screen">
+          <Scene />
           <noscript>
             <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
           </noscript>

@@ -3,7 +3,7 @@ import { Reveal, Title } from "./portfolio/Reveal";
 
 export default function About() {
   return (
-    <section id="about" className="tone-vin py-24 md:py-40">
+    <section id="about" className="bande tone-vin py-24 md:py-40">
       <div className="shell">
         <Title
           className="text-[clamp(2.9rem,9.2vw,9.5rem)] !leading-[0.94]"

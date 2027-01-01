@@ -17,8 +17,8 @@ export default function Hero() {
             <span style={delay(110)}>Chemlal</span>
           </span>
         </h1>
-        <div className="devoile absolute right-0 top-0 w-[22vw] max-w-[12.5rem] sm:w-[20vw] lg:right-[6vw] lg:top-2 lg:w-[11vw]" style={delay(450)}>
-          <Image unoptimized src={chemin("/photos/portrait.webp")} alt="Portrait de Nassia Chemlal" width={720} height={720} sizes="(min-width: 1024px) 200px, 22vw" priority className="aspect-[4/5] w-full rounded-[3px] object-cover" />
+        <div className="medaillon absolute right-0 top-0 w-[24vw] max-w-[14rem] sm:w-[20vw] lg:right-[7vw] lg:top-0 lg:w-[13vw]">
+          <Image unoptimized src={chemin("/photos/portrait.webp")} alt="Portrait de Nassia Chemlal" width={720} height={720} sizes="(min-width: 1024px) 224px, 24vw" priority className="aspect-square w-full rounded-full object-cover" />
         </div>
       </div>
 

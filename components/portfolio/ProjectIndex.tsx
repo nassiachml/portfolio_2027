@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { categories, categoryLabels, devSubcategories, projects, type DevSubcategory, type ProjectCategory } from "@/data/projects";
+import { caseStudies } from "@/data/case-studies";
 import { useProjectSheet } from "./ProjectSheet";
 import { Title } from "./Reveal";
 
 const levels = { 1: "Étude de cas", 2: "Démonstration", 3: "Expérimentation", 4: "Création" } as const;
 const PREVIEW = 10;
+/** Les études de cas suivent l’ordre de l’accueil. */
+const rank = (id: number) => caseStudies.findIndex((study) => study.id === id);
 
 /** Toutes les réalisations, avec les filtres d’origine du portfolio. */
 export default function ProjectIndex() {
@@ -18,7 +21,7 @@ export default function ProjectIndex() {
   const matching = projects
     .filter((project) => category === "all" || project.category === category)
     .filter((project) => category !== "développement" || subcategory === "all" || project.subcategory === subcategory)
-    .sort((a, b) => a.level - b.level);
+    .sort((a, b) => a.level - b.level || rank(a.id) - rank(b.id));
   const folded = category === "all" && !expanded;
   const visible = folded ? matching.slice(0, PREVIEW) : matching;
 
@@ -26,7 +29,7 @@ export default function ProjectIndex() {
     `min-h-11 rounded-[3px] border px-4 transition-colors duration-300 ${active ? "border-vin bg-vin text-ivoire" : "border-t-line hover:border-t-echo"}`;
 
   return (
-    <section id="index" className="tone-blanc py-24 md:py-36">
+    <section id="index" className="bande tone-blanc py-24 md:py-36">
       <div className="shell">
         <Title lines={[{ text: "Toutes les" }, { text: "réalisations", echo: true }]} />
 

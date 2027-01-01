@@ -4,7 +4,7 @@ import { navigation, site } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="tone-encre py-14">
+    <footer className="bande tone-encre py-14">
       <div className="shell flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-display text-3xl font-medium tracking-[-0.03em]">{site.name}</p>

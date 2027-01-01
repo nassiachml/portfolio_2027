@@ -11,7 +11,7 @@ const demos = projects.filter(({ level }) => level === 2);
 export default function Demos() {
   const openSheet = useProjectSheet();
   return (
-    <section id="applications" className="tone-vin py-24 md:py-36">
+    <section id="applications" className="bande tone-vin py-24 md:py-36">
       <div className="shell grid gap-x-10 md:grid-cols-2">
         {/* Deux colonnes décalées : le titre occupe la tête de la première. */}
         <div className="space-y-20 md:space-y-28">
